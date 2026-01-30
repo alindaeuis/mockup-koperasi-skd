@@ -1,0 +1,2939 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>Koperasi - Karya Nyata Kita Bersama</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        overflow-x: hidden;
+      }
+
+      /* Navigation Styles */
+      .navbar {
+        position: absolute;
+        top: 0;
+        width: 100%;
+        z-index: 1000;
+        padding: 1rem 0;
+        background: transparent;
+        transition: all 0.3s ease;
+      }
+
+      .navbar.scrolled {
+        background: rgba(20, 30, 70, 0.95);
+        backdrop-filter: blur(10px);
+        position: fixed;
+        box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      .nav-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 3rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        animation: fadeInLeft 0.8s ease;
+      }
+
+      @keyframes fadeInLeft {
+        from {
+          opacity: 0;
+          transform: translateX(-30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      .logo img {
+        width: 50px;
+        height: 50px;
+      }
+
+      .logo span {
+        color: white;
+        font-size: 0.95rem;
+        font-weight: 500;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+      }
+
+      .nav-menu {
+        display: flex;
+        list-style: none;
+        gap: 2.5rem;
+        align-items: center;
+        animation: fadeInRight 0.8s ease;
+      }
+
+      @keyframes fadeInRight {
+        from {
+          opacity: 0;
+          transform: translateX(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      .nav-link {
+        color: rgba(255, 255, 255, 0.9);
+        text-decoration: none;
+        font-size: 0.95rem;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        position: relative;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+      }
+
+      .nav-link::after {
+        content: '';
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: #00bfff;
+        transition: width 0.3s ease;
+      }
+
+      .nav-link:hover,
+      .nav-link.active {
+        color: white;
+      }
+
+      .nav-link:hover::after,
+      .nav-link.active::after {
+        width: 100%;
+      }
+
+      .hamburger {
+        display: none;
+        flex-direction: column;
+        cursor: pointer;
+        gap: 5px;
+      }
+
+      .hamburger span {
+        width: 25px;
+        height: 3px;
+        background: white;
+        border-radius: 3px;
+        transition: all 0.3s ease;
+      }
+
+      /* Hero Section */
+      .hero {
+        height: 100vh;
+        position: relative;
+        display: flex;
+        align-items: center;
+        overflow: hidden;
+        padding-top: 8rem;
+        background: url('asset/img/hero.jpg') center/cover no-repeat;
+      }
+
+      /* Overlay dengan gradient */
+      .hero-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, rgba(0, 11, 65, 1) 0%, rgba(0, 10, 60, 0.85) 40%, rgba(42, 82, 152, 0.7) 70%, rgba(100, 120, 160, 0.5) 100%);
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 2;
+        max-width: 1400px;
+        width: 100%;
+        padding: 5rem 4rem;
+        margin: 0 auto;
+      }
+
+      .hero-text {
+        max-width: 650px;
+      }
+
+      .hero-title {
+        font-size: 4rem;
+        color: white;
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+        line-height: 1.1;
+        text-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        animation: fadeInUp 1s ease 0.2s backwards;
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(40px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .hero-subtitle {
+        font-size: 1.1rem;
+        color: rgba(255, 255, 255, 0.95);
+        margin-bottom: 2.5rem;
+        line-height: 1.8;
+        text-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+        animation: fadeInUp 1s ease 0.4s backwards;
+      }
+
+      .klien-container {
+          max-width: 1400px; /* Sama dengan hero */
+          margin: 0 auto;
+          padding: 0 4rem; /* Sama dengan hero */
+        }
+
+      
+
+      .cta-button {
+        padding: 1rem 3rem;
+        font-size: 1rem;
+        font-weight: 600;
+        color: white;
+        background: #1159B1;
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: all 0.4s ease;
+        box-shadow: 0 10px 30px rgba(13, 110, 253, 0.4);
+        animation: fadeInUp 1s ease 0.6s backwards;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .cta-button:hover {
+        background: #1159B1;
+        transform: translateY(-3px);
+        box-shadow: 0 15px 40px rgba(13, 110, 253, 0.5);
+      }
+
+      .cta-button:active {
+        transform: translateY(-1px);
+      }
+
+      .slider-dots {
+        display: flex;
+        gap: 0.8rem;
+        margin-top: 3rem;
+        animation: fadeInUp 1s ease 0.8s backwards;
+      }
+
+      .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.4);
+        cursor: pointer;
+        transition: all 0.3s ease;
+        border: 2px solid transparent;
+      }
+
+      .dot.active {
+        background: white;
+        transform: scale(1.2);
+      }
+
+      .dot:hover {
+        background: rgba(255, 255, 255, 0.7);
+      }
+
+      /* News Ticker */
+      .news-ticker {
+        background: linear-gradient(90deg, #1e3c72 0%, #2a5298 100%);
+        color: white;
+        padding: 1rem 0;
+        overflow: hidden;
+        position: relative;
+        border-top: 3px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .ticker-wrapper {
+        display: flex;
+        animation: scroll 35s linear infinite;
+      }
+
+      @keyframes scroll {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(-50%);
+        }
+      }
+
+      .ticker-content {
+        display: flex;
+        flex-shrink: 0;
+        min-width: 100%;
+      }
+
+      .ticker-item {
+        font-size: 0.95rem;
+        padding: 0 3rem;
+        white-space: nowrap;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .ticker-item::before {
+        content: '●';
+        color: #00bfff;
+        font-size: 0.6rem;
+      }
+
+      /* WhatsApp Floating Button */
+      .whatsapp-float {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        width: 60px;
+        height: 60px;
+        background: #25d366;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+        z-index: 1000;
+        transition: all 0.3s ease;
+        animation: float 3s ease-in-out infinite;
+        text-decoration: none;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-10px);
+        }
+      }
+
+      .whatsapp-float:hover {
+        transform: scale(1.15) translateY(-5px);
+        box-shadow: 0 6px 30px rgba(37, 211, 102, 0.6);
+        background: #20ba5a;
+      }
+
+      .whatsapp-icon {
+        width: 35px;
+        height: 35px;
+        filter: brightness(0) invert(1);
+      }
+
+      /* Pulse Animation for WhatsApp */
+      .whatsapp-float::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        background: #25d366;
+        animation: pulse 2s ease-out infinite;
+        z-index: -1;
+      }
+
+      @keyframes pulse {
+        0% {
+          transform: translate(-50%, -50%) scale(1);
+          opacity: 1;
+        }
+        100% {
+          transform: translate(-50%, -50%) scale(1.8);
+          opacity: 0;
+        }
+      }
+
+      .ripple {
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.6);
+        transform: scale(0);
+        animation: ripple-animation 0.6s ease-out;
+        pointer-events: none;
+      }
+
+      @keyframes ripple-animation {
+        to {
+          transform: scale(4);
+          opacity: 0;
+        }
+      }
+
+      /* Section Placeholder */
+      .section-placeholder {
+        padding: 100px 3rem;
+        text-align: center;
+        background: #f8f9fa;
+      }
+
+      .section-placeholder h2 {
+        font-size: 2.5rem;
+        color: #1e3c72;
+        margin-bottom: 1rem;
+      }
+
+      .section-placeholder p {
+        font-size: 1.2rem;
+        color: #666;
+      }
+
+      /* Tentang Kami Section - Updated Layout */
+      .tentang-section {
+        padding: 100px 0;
+        background: white;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .tentang-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 4rem;
+      }
+
+      /* Grid Layout for Top Section */
+      .tentang-grid {
+        display: grid;
+        grid-template-columns: 300px 1fr;
+        gap: 4rem;
+        margin-bottom: 3rem;
+      }
+
+      /* Left Column */
+      .tentang-left {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+      }
+
+      .tentang-label {
+        display: inline-block;
+        color: #1e3c72;
+        font-size: 0.95rem;
+        font-weight: 600;
+      }
+
+      /* Nilai-nilai Inti */
+      <!-- .nilai-inti {
+        margin-top: 20rem;
+      } -->
+
+      .nilai-title {
+        font-size: 1.1rem;
+        color: #1e3c72;
+        font-weight: 700;
+        margin-bottom: 1rem;
+      }
+
+      .nilai-items {
+        display: flex;
+        flex-direction: column;
+        gap: 0.8rem;
+      }
+
+      .nilai-item {
+        background: white;
+        border: 2px solid #e0e7ff;
+        border-radius: 20px;
+        padding: 0.5rem 1.2rem;
+        font-size: 0.85rem;
+        color: #1e3c72;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        text-align: center;
+      }
+
+      .nilai-item:hover {
+        background: #1e3c72;
+        color: white;
+        transform: translateX(5px);
+      }
+
+      /* Right Column */
+      .tentang-title {
+        font-size: 2.2rem;
+        color: #1e3c72;
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+        line-height: 1.3;
+      }
+
+      .tentang-description {
+        display: flex;
+        flex-direction: column;
+        gap: 1.2rem;
+      }
+
+      .tentang-description p {
+        color: #666;
+        font-size: 0.95rem;
+        line-height: 1.8;
+        text-align: justify;
+      }
+
+      /* Image */
+      .tentang-image {
+        width: 100%;
+        height: 350px;
+        border-radius: 20px;
+        overflow: hidden;
+        margin-bottom: 4rem;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+      }
+
+      .tentang-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+      }
+
+      .tentang-image:hover img {
+        transform: scale(1.05);
+      }
+
+      /* Visi Misi Section */
+      .visi-misi-section {
+        position: relative;
+      }
+
+      .vm-main-title {
+        font-size: 2rem;
+        color: #1e3c72;
+        font-weight: 700;
+        margin-bottom: 3rem;
+      }
+
+      .vm-grid {
+        display: grid;
+        grid-template-columns: 300px 1fr;
+        gap: 3rem;
+      }
+
+      /* Visi Misi Cards */
+      .vm-card {
+        background: #f8f9fa;
+        border-radius: 15px;
+        padding: 2rem;
+        transition: all 0.3s ease;
+      }
+
+      .vm-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+      }
+
+      .vm-header {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .vm-icon-wrapper {
+        width: 45px;
+        height: 45px;
+        background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .vm-icon {
+        color: white;
+      }
+
+      .vm-card-title {
+        font-size: 1.3rem;
+        color: #1e3c72;
+        font-weight: 700;
+        margin: 0;
+      }
+
+      .vm-text {
+        color: #666;
+        line-height: 1.8;
+        font-size: 0.95rem;
+      }
+
+      .vm-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.8rem;
+      }
+
+      .vm-list li {
+        color: #666;
+        line-height: 1.6;
+        font-size: 0.9rem;
+        padding-left: 1.5rem;
+        position: relative;
+      }
+
+      .vm-list li::before {
+        content: '●';
+        position: absolute;
+        left: 0;
+        color: #1e3c72;
+        font-size: 0.7rem;
+        top: 0.3rem;
+      }
+
+         /* Pengurus Section */
+      .pengurus-section {
+        background: linear-gradient(135deg, #0a1f5c 0%, #1e3c72 50%, #2a5298 100%);
+        padding: 100px 0;
+        position: relative;
+        min-height: 100vh;
+      }
+
+      .pengurus-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 4rem;
+        display: grid;
+        grid-template-columns: 350px 1fr;
+        gap: 4rem;
+        align-items: start;
+      }
+
+      /* Left Sticky Content */
+      /* Left Sticky Content */
+      .pengurus-left {
+        position: -webkit-sticky; /* For Safari */
+        position: sticky;
+        top: 120px;
+        color: white;
+        align-self: start;
+        z-index: 10;
+      }
+
+      .pengurus-label {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.9rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+        color: rgba(255, 255, 255, 0.9);
+      }
+
+      .pengurus-label::before {
+        content: '●';
+        color: #00bfff;
+        font-size: 0.8rem;
+      }
+
+      .pengurus-title {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+        line-height: 1.2;
+      }
+
+      .pengurus-description {
+        color: rgba(255, 255, 255, 0.85);
+        font-size: 0.95rem;
+        line-height: 1.8;
+      }
+
+      /* Right Grid Content */
+      .pengurus-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2rem;
+        padding-bottom: 2rem;
+      }
+
+      .pengurus-card {
+        position: relative;
+        height: 500px;
+        width: 400px;
+        perspective: 1000px;
+        cursor: pointer;
+      }
+
+      .pengurus-card-inner {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        transition: transform 0.6s;
+        transform-style: preserve-3d;
+      }
+
+      .pengurus-card:hover .pengurus-card-inner {
+        transform: rotateY(180deg);
+      }
+
+      .pengurus-card-front,
+      .pengurus-card-back {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        backface-visibility: hidden;
+        border-radius: 15px;
+        overflow: hidden;
+      }
+
+      .pengurus-card-front {
+        background: #f0f0f0;
+      }
+
+      .pengurus-card-back {
+        background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+        transform: rotateY(180deg);
+        padding: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        color: white;
+      }
+
+      .pengurus-photo {
+        width: 100%;
+        height: 100%;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .pengurus-photo::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 50%;
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, transparent 100%);
+        pointer-events: none;
+      }
+
+      .pengurus-photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .pengurus-info {
+        position: absolute;
+        bottom: 1rem;
+        left: 1rem;
+        right: 1rem;
+        z-index: 2;
+        color: white;
+      }
+
+      .pengurus-name {
+        font-size: 0.95rem;
+        font-weight: 700;
+        margin-bottom: 0.2rem;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+        line-height: 1.2;
+      }
+
+      .pengurus-position {
+        font-size: 0.75rem;
+        font-weight: 500;
+        opacity: 0.95;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+      }
+
+      /* Back Card Content */
+      .back-title {
+        font-size: 1rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+      }
+
+      .back-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.6rem;
+        overflow-y: auto;
+        flex: 1;
+      }
+
+      .back-list li {
+        font-size: 0.75rem;
+        line-height: 1.4;
+        padding-left: 1rem;
+        position: relative;
+      }
+
+      .back-list li::before {
+        content: '•';
+        position: absolute;
+        left: 0;
+        color: #00bfff;
+        font-size: 0.9rem;
+      }
+
+      /* Informasi Section */
+      .informasi-section {
+        background: white;
+        padding: 50px 0;
+        position: relative;
+      }
+
+      .informasi-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 4rem;
+      }
+
+      .informasi-header {
+        margin-bottom: 3rem;
+      }
+
+      .informasi-label {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: #1e3c72;
+        font-size: 0.9rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+      }
+
+      .informasi-title-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .informasi-title {
+        font-size: 2.5rem;
+        color: #1e3c72;
+        font-weight: 700;
+      }
+
+      .lihat-semua {
+        color: #1e3c72;
+        text-decoration: none;
+        font-size: 0.95rem;
+        font-weight: 600;
+        transition: all 0.3s ease;
+      }
+
+      .lihat-semua:hover {
+        color: #0d6efd;
+        transform: translateX(5px);
+      }
+
+      /* Info Cards */
+      .informasi-carousel {
+        margin-bottom: 5rem;
+      }
+
+      .informasi-cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2rem;
+        margin-bottom: 2rem;
+      }
+
+      .info-card {
+        background: white;
+        border: 1px solid #e0e7ff;
+        border-radius: 15px;
+        overflow: hidden;
+        transition: all 0.3s ease;
+        cursor: pointer;
+      }
+
+      .info-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      }
+
+      .info-image {
+        position: relative;
+        width: 100%;
+        height: 200px;
+        overflow: hidden;
+      }
+
+      .info-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+      }
+
+      .info-card:hover .info-image img {
+        transform: scale(1.1);
+      }
+
+      .info-badge {
+        position: absolute;
+        top: 1rem;
+        left: 1rem;
+        background: rgba(255, 255, 255, 0.95);
+        color: #1e3c72;
+        padding: 0.4rem 1rem;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 600;
+      }
+
+      .info-content {
+        padding: 1.5rem;
+      }
+
+      .info-title {
+        font-size: 0.95rem;
+        color: #333;
+        margin-bottom: 1rem;
+        line-height: 1.6;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+
+      .info-meta {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.8rem;
+        color: #999;
+      }
+
+      .info-link {
+        margin-left: auto;
+        color: #1e3c72;
+        text-decoration: none;
+        font-weight: 600;
+        transition: color 0.3s ease;
+      }
+
+      .info-link:hover {
+        color: #0d6efd;
+      }
+
+      /* Carousel Dots */
+      .carousel-dots {
+        display: flex;
+        justify-content: center;
+        gap: 0.8rem;
+      }
+
+      .carousel-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: #d0d0d0;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .carousel-dot.active {
+        background: #1e3c72;
+        transform: scale(1.2);
+      }
+
+      .klien-section {
+        margin-top: 0rem; /* Ubah dari 5rem menjadi 0rem atau nilai yang lebih kecil */
+      }
+
+      .klien-label {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: #1e3c72;
+        font-size: 0.9rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+      }
+
+      .klien-title {
+        font-size: 2rem;
+        color: #1e3c72;
+        font-weight: 700;
+        margin-bottom: 3rem;
+        line-height: 1.3;
+      }
+
+      /* Logo Slider */
+      .logo-slider {
+        overflow: hidden;
+        margin-bottom: 2rem;
+        position: relative;
+      }
+
+      .logo-track {
+        display: flex;
+        gap: 1rem; /* Diperbesar dari 3rem */
+        width: fit-content;
+      }
+
+      .logo-track-right {
+        animation: scrollRight 30s linear infinite;
+      }
+
+      .logo-track-left {
+        animation: scrollLeft 30s linear infinite;
+      }
+
+      @keyframes scrollRight {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(-50%);
+        }
+      }
+
+      @keyframes scrollLeft {
+        0% {
+          transform: translateX(-50%);
+        }
+        100% {
+          transform: translateX(0);
+        }
+      }
+
+      .logo-slide {
+        display: flex;
+        gap: 4rem; /* Diperbesar dari 3rem */
+        flex-shrink: 0;
+      }
+
+      .logo-item {
+        width: 280px; /* Diperbesar dari 200px */
+        height: 140px; /* Diperbesar dari 100px */
+        background: white;
+        border: 1px solid #e0e7ff;
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem; /* Diperbesar dari 1.5rem */
+        flex-shrink: 0;
+        transition: all 0.3s ease;
+      }
+
+      .logo-item:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      .logo-item img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+        filter: grayscale(100%);
+        opacity: 0.6;
+        transition: all 0.3s ease;
+      }
+
+      .logo-item:hover img {
+        filter: grayscale(0%);
+        opacity: 1;
+      }
+
+     /* Hubungi Kami Section */
+      .hubungi-section {
+        background: linear-gradient(180deg, #e8f0f8 0%, #f5f8fb 100%);
+        padding: 100px 0 200px 0; /* Added extra bottom padding for footer overlap */
+        position: relative;
+      }
+
+      .hubungi-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 4rem;
+      }
+
+      .hubungi-card {
+        background: white;
+        border-radius: 25px;
+        border: 3px solid #e3f2fd;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.06);
+        overflow: hidden;
+        display: grid;
+        grid-template-columns: 0.9fr 1.1fr;
+        gap: 0;
+      }
+
+      .hubungi-left {
+        display: flex;
+        flex-direction: column;
+        background: linear-gradient(135deg, #4a7cbc 0%, #5b8ed4 100%);
+        padding: 3rem 2.5rem;
+        color: white;
+        position: relative;
+        overflow: hidden;
+        min-height: 600px;
+        border-radius: 0 50px 50px 0;
+      }
+
+      .hubungi-left::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(to bottom, rgba(74, 124, 188, 0.95) 0%, rgba(74, 124, 188, 0.85) 30%, rgba(74, 124, 188, 0.4) 70%, transparent 100%);
+        z-index: 1;
+      }
+
+      .hubungi-label {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.85rem;
+        font-weight: 600;
+        margin-bottom: 1.5rem;
+        color: rgba(255, 255, 255, 0.95);
+        position: relative;
+        z-index: 2;
+      }
+
+      .hubungi-title {
+        font-size: 2rem;
+        font-weight: 700;
+        line-height: 1.4;
+        margin-bottom: auto;
+        position: relative;
+        z-index: 2;
+      }
+
+      .hubungi-image {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+      }
+
+      .hubungi-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .hubungi-right {
+        background: white;
+        padding: 3rem 2.5rem;
+      }
+
+      .form-title {
+        font-size: 1.2rem;
+        color: #1e3c72;
+        margin-bottom: 2rem;
+        font-weight: 700;
+      }
+
+      .contact-form {
+        display: flex;
+        flex-direction: column;
+        gap: 1.2rem;
+      }
+
+      .form-group {
+        width: 100%;
+      }
+
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.2rem;
+      }
+
+      .form-input {
+        width: 100%;
+        padding: 1rem 1.2rem;
+        border: 2px solid #e8edf5;
+        border-radius: 10px;
+        font-size: 0.9rem;
+        font-family: inherit;
+        transition: all 0.3s ease;
+        background: #f8fafb;
+      }
+
+      .form-input:focus {
+        outline: none;
+        border-color: #4a7cbc;
+        background: white;
+        box-shadow: 0 0 0 4px rgba(74, 124, 188, 0.1);
+      }
+
+      .form-input::placeholder {
+        color: #aaa;
+      }
+
+      .form-textarea {
+        resize: vertical;
+        min-height: 120px;
+      }
+
+      .form-submit {
+        width: 100%;
+        padding: 1.1rem;
+        background: #1e3c72;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin-top: 0.5rem;
+      }
+
+      .form-submit:hover {
+        background: #2a5298;
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(30, 60, 114, 0.25);
+      }
+
+      .form-submit:active {
+        transform: translateY(0);
+      }
+
+      /* Bottom Section */
+      .hubungi-bottom {
+        background: transparent;
+        padding: 4rem 3rem 3rem;
+        text-align: center;
+        max-width: 900px;
+        margin: 0 auto;
+      }
+
+      .bottom-text {
+        color: #1e3c72;
+        font-size: 1.05rem;
+        line-height: 1.7;
+        margin-bottom: 2.5rem;
+        font-weight: 500;
+      }
+
+      .btn-daftar {
+        padding: 1.1rem 3.5rem;
+        background: #1e3c72;
+        color: white;
+        border: none;
+        border-radius: 50px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 20px rgba(30, 60, 114, 0.2);
+      }
+
+      .btn-daftar a {
+        color: white;
+        text-decoration: none;
+      }
+
+      .btn-daftar:hover {
+        background: #2a5298;
+        transform: translateY(-3px);
+        box-shadow: 0 8px 30px rgba(30, 60, 114, 0.3);
+      }
+
+      /* Footer */
+.footer {
+  background: linear-gradient(135deg, #0a1f5c 0%, #1e3c72 50%, #2a5298 100%);
+  padding: 0;
+  position: relative;
+  margin-top: -150px; /* Pull footer up to overlap with contact section */
+}
+
+.footer-card {
+  background: white;
+  margin: 0 auto;
+  border-radius: 30px 30px 30px 30px;
+  padding: 3.5rem 3rem 2.5rem;
+  position: relative;
+  box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.15);
+  transform: translateY(-30px); /* Elevate card above blue background */
+}
+
+.footer-container {
+  display: grid;
+  max-width: 1400px;
+  grid-template-columns: 2fr 0.8fr 0.8fr 1fr 0.3fr;
+  gap: 2rem;
+  margin-bottom: 2rem;
+  align-items: start;
+  padding: 0 4rem;
+}
+
+.footer-left {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  padding-right: 1rem;
+}
+
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.footer-logo img {
+  width: 50px;
+  height: 50px;
+}
+
+.footer-logo-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.footer-logo-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #1e3c72;
+  line-height: 1.2;
+  text-transform: capitalize;
+}
+
+.footer-logo-subtitle {
+  font-size: 0.75rem;
+  color: #666;
+  font-weight: 500;
+  text-transform: lowercase;
+}
+
+.footer-description {
+  color: #666;
+  font-size: 0.85rem;
+  line-height: 1.7;
+  text-align: left;
+}
+
+.social-icons {
+  display: flex;
+  gap: 0.8rem;
+  margin-top: 0.5rem;
+}
+
+.social-icon {
+  width: 38px;
+  height: 38px;
+  background: #f5f7fa;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #5a6c84;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.social-icon:hover {
+  background: #1e3c72;
+  color: white;
+  transform: translateY(-3px);
+}
+
+.footer-column {
+  display: flex;
+  flex-direction: column;
+}
+
+.footer-nav-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 1.2rem;
+  color: #1e3c72;
+}
+
+.footer-nav-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.footer-nav-list a {
+  color: #666;
+  text-decoration: none;
+  font-size: 0.85rem;
+  transition: all 0.3s ease;
+  display: inline-block;
+}
+
+.footer-nav-list a:hover {
+  color: #1e3c72;
+  transform: translateX(5px);
+}
+
+.footer-contact-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.footer-contact-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.contact-label {
+  font-size: 0.7rem;
+  color: #999;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.footer-contact-list span:not(.contact-label) {
+  color: #666;
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+/* ✅ Empty Space Column */
+.footer-spacer {
+  /* Kolom kosong untuk spacing */
+}
+
+/* ✅ Location Badge Column - Di Pojok Kanan */
+.footer-location-column {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+}
+
+.location-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #e8f0f8;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  color: #1e3c72;
+  font-weight: 600;
+  border: 1px solid #d0e3f5;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.location-badge:hover {
+  background: #1e3c72;
+  color: white;
+}
+.location-badge a:hover {
+  background: #1e3c72;
+  color: white;
+}
+
+.location-badge svg {
+  width: 12px;
+  height: 12px;
+}
+
+.location-badge span a {
+  color: #0A3569;
+  text-decoration: none;
+}
+
+.footer-bottom {
+  background: transparent;
+  padding: 0.5rem 0;
+  text-align: center;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.footer-bottom p {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.8rem;
+  margin: 0;
+}
+
+      /* Responsive Design */
+      @media (max-width: 1024px) {
+        .hero-title {
+          font-size: 3.5rem;
+        }
+
+        .nav-menu {
+          gap: 2rem;
+        }
+
+        .nav-container {
+          padding: 0 2rem;
+        }
+
+        .hero-content {
+          padding: 5rem 2rem;
+        }
+
+        .tentang-grid {
+          grid-template-columns: 1fr;
+          gap: 2rem;
+        }
+
+        .vm-grid {
+          grid-template-columns: 1fr;
+          gap: 2rem;
+        }
+
+        .pengurus-container {
+          grid-template-columns: 1fr;
+          gap: 3rem;
+        }
+
+        .pengurus-left {
+          position: relative;
+          top: 0;
+        }
+
+        .pengurus-grid {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 1.5rem;
+        }
+
+        .pengurus-card {
+          height: 300px;
+        }
+
+        .informasi-container {
+          padding: 0 2rem;
+        }
+
+        .informasi-cards {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .hubungi-container {
+          grid-template-columns: 1fr;
+          gap: 3rem;
+          padding: 0 2rem;
+        }
+
+        .footer {
+        margin-top: -150px;
+        }
+        .footer-card {
+        transform: translateY(-30px);
+        }
+
+        .footer-card {
+          padding: 3rem 2rem;
+        }
+
+        .footer-container {
+          grid-template-columns: 1fr 1fr;
+          gap: 2.5rem;
+        }
+
+        .footer-left {
+          grid-column: 1 / -1;
+          padding-bottom: 1.5rem;
+          border-bottom: 1px solid #e8edf5;
+          padding-right: 0;
+        }
+
+        .footer-spacer {
+          display: none;
+        }
+
+        .footer-location-column {
+          grid-column: 1 / -1;
+          justify-content: flex-start;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .hamburger {
+          display: flex;
+          z-index: 1001;
+        }
+
+        .nav-menu {
+          position: fixed;
+          left: -100%;
+          top: 0;
+          flex-direction: column;
+          background: rgba(20, 30, 70, 0.98);
+          backdrop-filter: blur(10px);
+          width: 100%;
+          height: 100vh;
+          padding: 100px 2rem 2rem;
+          transition: left 0.3s ease;
+          gap: 0;
+          justify-content: flex-start;
+        }
+
+        .nav-menu.active {
+          left: 0;
+        }
+
+        .nav-link {
+          padding: 1.2rem 0;
+          width: 100%;
+          text-align: left;
+          font-size: 1.1rem;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .hero-title {
+          font-size: 2.8rem;
+        }
+
+        .hero-subtitle {
+          font-size: 1rem;
+        }
+
+        .cta-button {
+          padding: 0.875rem 2.5rem;
+          font-size: 0.95rem;
+        }
+
+        .whatsapp-float {
+          width: 55px;
+          height: 55px;
+          bottom: 20px;
+          right: 20px;
+        }
+
+        .whatsapp-icon {
+          width: 30px;
+          height: 30px;
+        }
+
+        .logo span {
+          font-size: 0.85rem;
+        }
+
+        .ticker-item {
+          font-size: 0.85rem;
+          padding: 0 2rem;
+        }
+        .tentang-section {
+        padding: 60px 0;
+    }
+
+    .tentang-section {
+          padding: 60px 0;
+        }
+
+        .tentang-container {
+          padding: 0 2rem;
+        }
+
+        .tentang-title {
+          font-size: 1.8rem;
+        }
+
+        .tentang-image {
+          height: 120px;
+        }
+
+        .vm-main-title {
+          font-size: 1.5rem;
+        }
+
+        .vm-card {
+          padding: 1.5rem;
+        }
+
+        .pengurus-section {
+          padding: 60px 0;
+          min-height: auto;
+        }
+
+        .pengurus-container {
+          padding: 0 2rem;
+        }
+
+        .pengurus-title {
+          font-size: 2rem;
+        }
+
+        .pengurus-grid {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 1rem;
+        }
+
+        .pengurus-card {
+          height: 280px;
+        }
+
+        .pengurus-name {
+          font-size: 0.85rem;
+        }
+
+        .pengurus-position {
+          font-size: 0.7rem;
+        }
+
+        .pengurus-photo {
+          height: 100%;
+        }
+
+        .back-title {
+          font-size: 0.85rem;
+          margin-bottom: 0.8rem;
+        }
+
+        .back-list li {
+          font-size: 0.65rem;
+          gap: 0.5rem;
+        }
+
+        .informasi-cards {
+          grid-template-columns: 1fr;
+        }
+
+        .informasi-title {
+          font-size: 2rem;
+        }
+
+        .klien-title {
+          font-size: 1.5rem;
+        }
+
+        .informasi-title {
+          font-size: 2rem;
+        }
+
+        .klien-title {
+          font-size: 1.5rem;
+        }
+
+        .hubungi-section {
+          padding: 60px 0 200px 0;
+        }
+
+        .hubungi-container {
+          padding: 0 1.5rem;
+        }
+
+        .hubungi-card {
+          grid-template-columns: 1fr;
+        }
+
+        .hubungi-left {
+          border-radius: 0;
+        }
+
+        .hubungi-title {
+          font-size: 1.8rem;
+        }
+
+        .hubungi-image {
+          height: 250px;
+        }
+
+        .hubungi-image img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+        }
+
+        .hubungi-right {
+          padding: 2rem 1.5rem;
+        }
+
+        .form-row {
+          grid-template-columns: 1fr;
+        }
+
+        .hubungi-bottom {
+          margin: 0 1.5rem 3rem;
+          padding: 2rem 1.5rem;
+        }
+
+        .footer {
+          padding: 0;
+          margin-top: -80px;
+        }
+
+        .footer-card {
+          border-radius: 20px 20px 0 0;
+          padding: 2.5rem 1.5rem 2rem;
+          transform: translateY(-10px);
+        }
+
+        .footer-container {
+          grid-template-columns: 1fr;
+          gap: 2rem;
+        }
+
+        .footer-left {
+          padding-bottom: 1.5rem;
+          border-bottom: 1px solid #e8edf5;
+        }
+
+        .footer-column {
+          padding: 1rem 0;
+          border-bottom: 1px solid #e8edf5;
+        }
+
+        footer-column:last-of-type {
+          border-bottom: none;
+        }
+
+        .footer-location-column {
+          padding: 1rem 0 0 0;
+        }
+
+        .footer-bottom {
+          padding: 1.5rem 0;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .hero-title {
+          font-size: 2.2rem;
+        }
+
+        .hero-subtitle {
+          font-size: 0.95rem;
+        }
+
+        .nav-container {
+          padding: 0 1rem;
+        }
+
+        .hero-content {
+          padding: 5rem 1.5rem;
+        }
+
+        .ticker-item {
+          font-size: 0.8rem;
+          padding: 0 1.5rem;
+        }
+
+        .cta-button {
+          padding: 0.8rem 2rem;
+          font-size: 0.9rem;
+        }
+
+        .tentang-title {
+          font-size: 1.5rem;
+        }
+
+        .vm-main-title {
+          font-size: 1.3rem;
+        }
+
+        .vm-card-title {
+          font-size: 1.1rem;
+        }
+
+        .pengurus-title {
+          font-size: 1.6rem;
+        }
+
+        .pengurus-card {
+          height: 240px;
+        }
+
+        .pengurus-name {
+          font-size: 0.75rem;
+        }
+
+        .pengurus-position {
+          font-size: 0.65rem;
+        }
+
+        .back-title {
+          font-size: 0.75rem;
+          margin-bottom: 0.6rem;
+        }
+
+        .back-list {
+          gap: 0.4rem;
+        }
+
+        .back-list li {
+          font-size: 0.6rem;
+        }
+
+        .pengurus-photo {
+          height: 100%;
+        }
+
+        .informasi-title {
+          font-size: 1.6rem;
+        }
+
+        .klien-title {
+          font-size: 1.3rem;
+        }
+
+        .footer-logo img {
+          width: 40px;
+          height: 40px;
+        }
+
+        .footer-logo-title {
+          font-size: 0.85rem;
+        }
+
+        .footer-description {
+          font-size: 0.8rem;
+        }
+
+        .social-icon {
+          width: 35px;
+          height: 35px;
+        }
+
+        .footer-nav-title {
+          font-size: 0.9rem;
+        }
+
+        .location-badge {
+          font-size: 0.7rem;
+          padding: 0.4rem 0.8rem;
+        }
+
+        .nav-container {
+          padding: 0 1rem;
+        }
+
+  .tentang-container {
+    padding: 0 1.5rem;
+  }
+
+  .pengurus-container {
+    padding: 0 1.5rem;
+  }
+
+  .informasi-container {
+    padding: 0 1.5rem;
+  }
+
+  .hubungi-container {
+    padding: 0 1.5rem;
+  }
+
+  .hubungi-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+        
+      }
+
+      /* Smooth Scroll */
+      html {
+        scroll-behavior: smooth;
+      }
+
+      /* Loading animation */
+      body {
+        animation: fadeIn 0.5s ease;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav
+      class="navbar"
+      id="navbar"
+    >
+      <div class="nav-container">
+        <div class="logo">
+          <img
+            src="asset/img/logo.png"
+            alt="Logo Koperasi"
+          />
+          <span>koperasi karya nyata kita bersama</span>
+        </div>
+        <ul
+          class="nav-menu"
+          id="navMenu"
+        >
+          <li>
+            <a
+              href="#home"
+              class="nav-link active"
+              >Home</a
+            >
+          </li>
+          <li>
+            <a
+              href="#tentang"
+              class="nav-link"
+              >Tentang Kami</a
+            >
+          </li>
+          <li>
+            <a
+              href="#layanan"
+              class="nav-link"
+              >Layanan</a
+            >
+          </li>
+          <li>
+            <a
+              href="#pengurus"
+              class="nav-link"
+              >Pengurus</a
+            >
+          </li>
+          <li>
+            <a
+              href="#informasi"
+              class="nav-link"
+              >Informasi</a
+            >
+          </li>
+          <li>
+            <a
+              href="#klien"
+              class="nav-link"
+              >Klien</a
+            >
+          </li>
+          <li>
+            <a
+              href="#hubungi"
+              class="nav-link"
+              >Hubungi Kami</a
+            >
+          </li>
+        </ul>
+        <div
+          class="hamburger"
+          id="hamburger"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section
+      class="hero"
+      id="home"
+    >
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <div class="hero-text">
+          <h1 class="hero-title">Solusi Finansial Cerdas & Terpercaya.</h1>
+          <p class="hero-subtitle">Kelola dana Anda dengan aman bersama Koperasi Dana Hepi Mandiri. Transparan, mudah, dan penuh kemudahan dalam satu genggaman.</p>
+          <button
+            class="cta-button"
+            id="ctaButton"
+          >
+            Contact Us
+          </button>
+
+          <!-- Slider Dots -->
+          <div class="slider-dots">
+            <span
+              class="dot active"
+              data-slide="0"
+            ></span>
+            <span
+              class="dot"
+              data-slide="1"
+            ></span>
+            <span
+              class="dot"
+              data-slide="2"
+            ></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- News Ticker -->
+    <div class="news-ticker">
+      <div class="ticker-wrapper">
+        <div class="ticker-content">
+          <span class="ticker-item">RAT Sahkan Pembagian SHU Tertinggi Sepanjang Sejarah Koperasi</span>
+          <span class="ticker-item">Sahkan Pembagian SHU Tertinggi Sepanjang Sejarah Koperasi</span>
+          <span class="ticker-item">Sahkan Pembagian SHU Tertinggi Sepanjang Sejarah Koperasi</span>
+        </div>
+        <div class="ticker-content">
+          <span class="ticker-item">RAT Sahkan Pembagian SHU Tertinggi Sepanjang Sejarah Koperasi</span>
+          <span class="ticker-item">Sahkan Pembagian SHU Tertinggi Sepanjang Sejarah Koperasi</span>
+          <span class="ticker-item">Sahkan Pembagian SHU Tertinggi Sepanjang Sejarah Koperasi</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Placeholder Sections -->
+    <!-- Tentang Kami Section - Updated Layout -->
+    <section
+      id="tentang"
+      class="tentang-section"
+    >
+      <div class="tentang-container">
+        <div class="tentang-grid">
+          <!-- Left Column -->
+          <div class="tentang-left">
+            <span class="tentang-label">● Tentang Kami</span>
+            
+            <!-- Nilai-nilai Inti -->
+            <div class="nilai-inti">
+              <h3 class="nilai-title">Nilai-nilai Inti</h3>
+              <div class="nilai-items">
+                <p>Keunggulan, Integritas, Kerja Sama Tim, Inovasi, Dedikasi</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column -->
+          <div class="tentang-right">
+            <h2 class="tentang-title">Membangun Sinergi, Mewujudkan Kesejahteraan Bersama</h2>
+            <div class="tentang-description">
+              <p>
+                Koperasi Dana Hepi Mandiri adalah lembaga keuangan yang berkomitmen untuk memberikan solusi finansial yang inovatif dan terpercaya. Kami hadir dengan visi untuk mengembangkan semangat jiwa usaha dalam ranah ekonomi yang profesional, transparan, dan terpercaya. Dengan berlandaskan prinsip syariah serta nilai-nilai yang berkelanjutan, tujuan kami adalah menciptakan kesejahteraan anggota dan masyarakat secara keseluruhan.
+              </p>
+              <p>
+                Dengan pengalaman modern, koperasi bersangsang dengan modal pengelolaan, peningkatan kesejahteraan anggota serta pengembangan potensi bisnis yang berkelanjutan untuk kami menjadikan koperasi sebagai pilihan utama yang terpercaya bagi masyarakat. Visi kami mencapai peningkatan kesejahteraan dari UKM Republik Indonesia, sehingga industri Kecil Menengah dengan secara aman, akuntabel, dan berkelanjutan.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Image -->
+        <div class="tentang-image">
+          <img
+            src="asset/img/about.jpg"
+            alt="Building"
+          />
+        </div>
+
+        <!-- Visi Misi Section -->
+        <div class="visi-misi-section">
+          <h3 class="vm-main-title">Apa yang kami percayai dan perjuangkan</h3>
+
+          <div class="vm-grid">
+            <!-- Visi Card -->
+            <div class="vm-card">
+              <div class="vm-header">
+                <div class="vm-icon-wrapper">
+                  <svg
+                    class="vm-icon"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg>
+                </div>
+                <h4 class="vm-card-title">Visi</h4>
+              </div>
+              <p class="vm-text">
+                Menjadi koperasi unggulan berbasis kebersamaan yang mampu menghadirkan layanan usaha terpercaya bagi kesejahteraan anggota.
+              </p>
+            </div>
+
+            <!-- Misi Card -->
+            <div class="vm-card">
+              <div class="vm-header">
+                <div class="vm-icon-wrapper">
+                  <svg
+                    class="vm-icon"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                  </svg>
+                </div>
+                <h4 class="vm-card-title">Misi</h4>
+              </div>
+              <ul class="vm-list">
+                <li>Mengembangkan unit-unit usaha produktif yang memberikan nilai tambah bagi anggota</li>
+                <li>Menyediakan pembiayaan sumber daya keuangan untuk meningkatkan peluang usaha</li>
+                <li>Mendorong partisipasi aktif anggota dalam setiap kegiatan koperasi</li>
+                <li>Menyelenggarakan pendidikan dan pelatihan yang sehat, relevan, dan bertanggungjawab</li>
+                <li>Membangun budaya kerja koperasi yang solid, profesional, dan inovatif</li>
+                <li>Menjadi mitra yang sinergis dengan stakeholder dan komunitas</li>
+                <li>Menjaga kualitas dan keberlanjutan operasional setiap unit usaha</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+     <!-- Pengurus Section -->
+    <section
+      id="pengurus"
+      class="pengurus-section"
+    >
+      <div class="pengurus-container">
+        <!-- Left Sticky Content -->
+        <div class="pengurus-left">
+          <span class="pengurus-label">Tim</span>
+          <h2 class="pengurus-title">Pengurus</h2>
+          <p class="pengurus-description">
+            PT. Koperasi Karya Nyata Kita Bersama dikeola oleh tim manajemen yang berpengalaman dan berdedikasi penuh. Kami secara transparan menampilkan profil para anggota dewan pengawas dan pengurus yang memiliki komitmen tinggi dalam mencapai visi dan misi perusahaan.
+          </p>
+        </div>
+
+        <!-- Right Grid Content -->
+        <div class="pengurus-grid">
+          <!-- Card 1 -->
+          <div class="pengurus-card">
+            <div class="pengurus-card-inner">
+              <!-- Front -->
+              <div class="pengurus-card-front">
+                <div class="pengurus-photo">
+                  <img src="asset/img/rizky-pratama.png" alt="Akhmad Rizky Pratama" />
+                </div>
+                <div class="pengurus-info">
+                  <h3 class="pengurus-name">Akhmad Rizky Pratama</h3>
+                  <p class="pengurus-position">Ketua</p>
+                </div>
+              </div>
+              <!-- Back -->
+              <div class="pengurus-card-back">
+                <h4 class="back-title">Pengalaman dan Kualifikasi</h4>
+                <ul class="back-list">
+                  <li>15+ tahun pengalaman di industri koperasi</li>
+                  <li>Sarjana Ekonomi dari Universitas Indonesia</li>
+                  <li>Bersertifikat manajemen koperasi nasional</li>
+                  <li>Memimpin transformasi digital organisasi</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="pengurus-card">
+            <div class="pengurus-card-inner">
+              <div class="pengurus-card-front">
+                <div class="pengurus-photo">
+                  <img src="asset/img/ali-suharli.jpeg" alt="Ali Suhaeli" />
+                </div>
+                <div class="pengurus-info">
+                  <h3 class="pengurus-name">Ali Suhaeli</h3>
+                  <p class="pengurus-position">Wakil Ketua</p>
+                </div>
+              </div>
+              <div class="pengurus-card-back">
+                <h4 class="back-title">Pengalaman dan Kualifikasi</h4>
+                <ul class="back-list">
+                  <li>10+ tahun di bidang keuangan koperasi</li>
+                  <li>Magister Manajemen Bisnis</li>
+                  <li>Ahli strategi pengembangan usaha</li>
+                  <li>Berpengalaman dalam merger & akuisisi</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="pengurus-card">
+            <div class="pengurus-card-inner">
+              <div class="pengurus-card-front">
+                <div class="pengurus-photo">
+                  <img src="asset/img/febria-tanjung.png" alt="Febita Tanjung Retno. M" />
+                </div>
+                <div class="pengurus-info">
+                  <h3 class="pengurus-name">Febita Tanjung Retno. M</h3>
+                  <p class="pengurus-position">Sekretaris</p>
+                </div>
+              </div>
+              <div class="pengurus-card-back">
+                <h4 class="back-title">Pengalaman dan Kualifikasi</h4>
+                <ul class="back-list">
+                  <li>8 tahun pengalaman administrasi korporat</li>
+                  <li>Sarjana Administrasi Bisnis</li>
+                  <li>Ahli dalam sistem dokumentasi digital</li>
+                  <li>Bersertifikat sekretaris profesional</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="pengurus-card">
+            <div class="pengurus-card-inner">
+              <div class="pengurus-card-front">
+                <div class="pengurus-photo">
+                  <img src="asset/img/emilia-fuwarti.jpg" alt="Emilia Furwati. K" />
+                </div>
+                <div class="pengurus-info">
+                  <h3 class="pengurus-name">Emilia Furwati. K</h3>
+                  <p class="pengurus-position">Bendahara 1</p>
+                </div>
+              </div>
+              <div class="pengurus-card-back">
+                <h4 class="back-title">Pengalaman dan Kualifikasi</h4>
+                <ul class="back-list">
+                  <li>12 tahun di bidang akuntansi & keuangan</li>
+                  <li>Sarjana Akuntansi, CA (Chartered Accountant)</li>
+                  <li>Spesialis audit internal & eksternal</li>
+                  <li>Ahli dalam pelaporan keuangan</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 5 -->
+          <div class="pengurus-card">
+            <div class="pengurus-card-inner">
+              <div class="pengurus-card-front">
+                <div class="pengurus-photo">
+                  <img src="asset/img/indra.jpg" alt="Indra" />
+                </div>
+                <div class="pengurus-info">
+                  <h3 class="pengurus-name">Indra</h3>
+                  <p class="pengurus-position">Bendahara 2</p>
+                </div>
+              </div>
+              <div class="pengurus-card-back">
+                <h4 class="back-title">Pengalaman dan Kualifikasi</h4>
+                <ul class="back-list">
+                  <li>9 tahun pengalaman treasury management</li>
+                  <li>Sarjana Ekonomi dengan fokus keuangan</li>
+                  <li>Bersertifikat manajemen kas & investasi</li>
+                  <li>Ahli dalam analisis risiko keuangan</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 6 -->
+          <div class="pengurus-card">
+            <div class="pengurus-card-inner">
+              <div class="pengurus-card-front">
+                <div class="pengurus-photo">
+                  <img src="asset/img/trisnady-luhendo.png" alt="Triandy Leonardo" />
+                </div>
+                <div class="pengurus-info">
+                  <h3 class="pengurus-name">Triandy Leonardo</h3>
+                  <p class="pengurus-position">Ketua Pengawas</p>
+                </div>
+              </div>
+              <div class="pengurus-card-back">
+                <h4 class="back-title">Pengalaman dan Kualifikasi</h4>
+                <ul class="back-list">
+                  <li>20+ tahun sebagai auditor senior</li>
+                  <li>Magister Akuntansi & Audit</li>
+                  <li>Bersertifikat internal auditor (CIA)</li>
+                  <li>Spesialis governance & compliance</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 7 -->
+          <div class="pengurus-card">
+            <div class="pengurus-card-inner">
+              <div class="pengurus-card-front">
+                <div class="pengurus-photo">
+                  <img src="asset/img/yanto-effendy.png" alt="Yanto Effendy" />
+                </div>
+                <div class="pengurus-info">
+                  <h3 class="pengurus-name">Yanto Effendy</h3>
+                  <p class="pengurus-position">Anggota Pengawas</p>
+                </div>
+              </div>
+              <div class="pengurus-card-back">
+                <h4 class="back-title">Pengalaman dan Kualifikasi</h4>
+                <ul class="back-list">
+                  <li>15 tahun pengalaman hukum korporat</li>
+                  <li>Sarjana Hukum, konsultan legal</li>
+                  <li>Ahli dalam regulasi koperasi</li>
+                  <li>Spesialis contract & compliance review</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 8 -->
+          <div class="pengurus-card">
+            <div class="pengurus-card-inner">
+              <div class="pengurus-card-front">
+                <div class="pengurus-photo">
+                  <img src="asset/img/yonnes-sudharta.jpeg" alt="Yonnes Sudharta" />
+                </div>
+                <div class="pengurus-info">
+                  <h3 class="pengurus-name">Yonnes Sudharta</h3>
+                  <p class="pengurus-position">Anggota Pengawas</p>
+                </div>
+              </div>
+              <div class="pengurus-card-back">
+                <h4 class="back-title">Pengalaman dan Kualifikasi</h4>
+                <ul class="back-list">
+                  <li>18 tahun di bidang risk management</li>
+                  <li>Magister Manajemen Risiko</li>
+                  <li>Bersertifikat enterprise risk management</li>
+                  <li>Spesialis mitigasi risiko operasional</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Informasi Section -->
+    <section
+      id="informasi"
+      class="informasi-section"
+    >
+      <div class="informasi-container">
+        <div class="informasi-header">
+          <span class="informasi-label">● Tetap Terhubung dengan Acara Kami</span>
+          <div class="informasi-title-row">
+            <h2 class="informasi-title">Informasi</h2>
+            <a href="#" class="lihat-semua">Lihat semua ↗</a>
+          </div>
+        </div>
+
+        <div class="informasi-carousel">
+          <div class="informasi-cards">
+            <!-- Card 1 -->
+            <div class="info-card">
+              <div class="info-image">
+                <img src="asset/img/informasi-1.png" alt="Informasi 1" />
+                <span class="info-badge">Artikel</span>
+              </div>
+              <div class="info-content">
+                <h3 class="info-title">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</h3>
+                <div class="info-meta">
+                  <span>28 Jan 2025</span>
+                  <span>•</span>
+                  <span>3 min</span>
+                  <a href="#" class="info-link">Baca Artikel</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="info-card">
+              <div class="info-image">
+                <img src="asset/img/informasi-2.png" alt="Informasi 2" style="object-fit: contain; padding: 2rem; background: white;" />
+                <span class="info-badge">Artikel</span>
+              </div>
+              <div class="info-content">
+                <h3 class="info-title">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</h3>
+                <div class="info-meta">
+                  <span>28 Jan 2025</span>
+                  <span>•</span>
+                  <span>3 min</span>
+                  <a href="#" class="info-link">Baca Artikel</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="info-card">
+              <div class="info-image">
+                <img src="asset/img/informasi-3.png" alt="Informasi 3" />
+                <span class="info-badge">Artikel</span>
+              </div>
+              <div class="info-content">
+                <h3 class="info-title">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</h3>
+                <div class="info-meta">
+                  <span>28 Jan 2025</span>
+                  <span>•</span>
+                  <span>3 min</span>
+                  <a href="#" class="info-link">Baca Artikel</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Carousel Dots -->
+          <div class="carousel-dots">
+            <span class="carousel-dot" data-index="0"></span>
+            <span class="carousel-dot active" data-index="1"></span>
+            <span class="carousel-dot" data-index="2"></span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+    
+    <!-- Klien Section -->
+    <section id="klien">
+      <div class="klien-container">
+        <div class="klien-section">
+          <span class="klien-label">● Klien Kami</span>
+          <h3 class="klien-title">Dipercaya oleh para<br>Mitra & Dukungan</h3>
+    
+          <!-- Logo Slider Row 1 - Moving Right -->
+          <div class="logo-slider">
+            <div class="logo-track logo-track-right">
+              <div class="logo-slide">
+                <div class="logo-item">
+                  <img src="asset/img/aldenaire.png" alt="Client Logo" />
+                </div>
+                <div class="logo-item">
+                  <img src="asset/img/bumn.png" alt="Client Logo" />
+                </div>
+                <div class="logo-item">
+                  <img src="asset/img/company.png" alt="Client Logo" />
+                </div>
+                <div class="logo-item">
+                  <img src="asset/img/google.png" alt="Client Logo" />
+                </div>
+                <div class="logo-item">
+                  <img src="asset/img/bumn.png" alt="Client Logo" />
+                </div>
+              </div>
+              <!-- Duplicate for seamless loop -->
+              <div class="logo-slide">
+                <div class="logo-item">
+                  <img src="asset/img/aldenaire.png" alt="Client Logo" />
+                </div>
+                <div class="logo-item">
+                  <img src="asset/img/bumn.png" alt="Client Logo" />
+                </div>
+                <div class="logo-item">
+                  <img src="asset/img/company.png" alt="Client Logo" />
+                </div>
+                <div class="logo-item">
+                  <img src="asset/img/google.png" alt="Client Logo" />
+                </div>
+                <div class="logo-item">
+                  <img src="asset/img/bumn.png" alt="Client Logo" />
+                </div>
+              </div>
+            </div>
+          </div>
+    
+          <!-- Logo Slider Row 2 - Moving Left -->
+          <div class="logo-slider">
+            <div class="logo-track logo-track-left">
+              <div class="logo-slide">
+                <div class="logo-item">
+                  <img src="asset/img/aldenaire.png" alt="Client Logo" />
+                </div>
+                <div class="logo-item">
+                  <img src="asset/img/bumn.png" alt="Client Logo" />
+                </div>
+                <div class="logo-item">
+                  <img src="asset/img/company.png" alt="Client Logo" />
+                </div>
+                <div class="logo-item">
+                  <img src="asset/img/google.png" alt="Client Logo" />
+                </div>
+                <div class="logo-item">
+                  <img src="asset/img/bumn.png" alt="Client Logo" />
+                </div>
+              </div>
+              <!-- Duplicate for seamless loop -->
+              <div class="logo-slide">
+                <div class="logo-item">
+                  <img src="asset/img/aldenaire.png" alt="Client Logo" />
+                </div>
+                <div class="logo-item">
+                  <img src="asset/img/bumn.png" alt="Client Logo" />
+                </div>
+                <div class="logo-item">
+                  <img src="asset/img/company.png" alt="Client Logo" />
+                </div>
+                <div class="logo-item">
+                  <img src="asset/img/google.png" alt="Client Logo" />
+                </div>
+                <div class="logo-item">
+                  <img src="asset/img/bumn.png" alt="Client Logo" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- Hubungi Kami Section -->
+    <section id="hubungi" class="hubungi-section">
+      <div class="hubungi-container">
+        <!-- Single Card containing both left and right -->
+        <div class="hubungi-card">
+          <!-- Left Side - Card with Building Image -->
+          <div class="hubungi-left">
+            <span class="hubungi-label">● Hubungi Kami</span>
+            <h2 class="hubungi-title">Mari kita bangun masa depan yang kuat bersama-sama.</h2>
+            <div class="hubungi-image">
+              <img src="asset/img/about.jpg" alt="Building" />
+            </div>
+          </div>
+
+          <!-- Right Side - Form -->
+          <div class="hubungi-right">
+            <h3 class="form-title">Mohon isi Form dibawah ini</h3>
+            <form class="contact-form" id="contactForm">
+              <div class="form-group">
+                <input type="text" class="form-input" placeholder="Masukkan Nama Anda" required />
+              </div>
+              <div class="form-group">
+                <input type="email" class="form-input" placeholder="Masukkan Email Anda" required />
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <input type="tel" class="form-input" placeholder="Masukkan No. Telp" required />
+                </div>
+                <div class="form-group">
+                  <input type="text" class="form-input" placeholder="Subjek" required />
+                </div>
+              </div>
+              <div class="form-group">
+                <textarea class="form-input form-textarea" placeholder="Tulis Pesan Anda..." rows="4" required></textarea>
+              </div>
+              <button type="submit" class="form-submit">Kirim Pesan</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Registration Section -->
+      <div class="hubungi-bottom">
+        <p class="bottom-text">Bersama, kita tumbuh lebih kuat. Koperasi hadir untuk memajukan kesejahteraan anggota dan membangun masa depan yang lebih baik</p>
+        <button class="btn-daftar"><a href="pendaftaran.html">Daftar Program</a></button>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <!-- Footer -->
+<footer class="footer">
+  <!-- White Card Section -->
+  <div class="footer-card">
+    <div class="footer-container">
+      <!-- 1. Left - Logo and Description (2fr) -->
+      <div class="footer-left">
+        <div class="footer-logo">
+          <img src="asset/img/logo.png" alt="Logo Koperasi" />
+          <div class="footer-logo-text">
+            <span class="footer-logo-title">Koperasi karya nyata kita</span>
+            <span class="footer-logo-subtitle">bersama</span>
+          </div>
+        </div>
+        <p class="footer-description">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.
+        </p>
+        <!-- Social Media Icons -->
+        <div class="social-icons">
+          <a href="#" class="social-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+              <path d="M8 12h8M12 8v8"></path>
+            </svg>
+          </a>
+          <a href="#" class="social-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37zm1.5-4.87h.01"></path>
+            </svg>
+          </a>
+          <a href="#" class="social-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"></path>
+              <circle cx="4" cy="4" r="2"></circle>
+            </svg>
+          </a>
+          <a href="#" class="social-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- 2. Navigation Links (0.8fr) -->
+      <div class="footer-column">
+        <h4 class="footer-nav-title">Navigasi</h4>
+        <ul class="footer-nav-list">
+          <li><a href="#home">Beranda</a></li>
+          <li><a href="#tentang">Tentang Kami</a></li>
+          <li><a href="#layanan">Layanan</a></li>
+          <li><a href="#pengurus">Pengurus</a></li>
+          <li><a href="#informasi">Informasi</a></li>
+          <li><a href="#kilas">Kilas</a></li>
+          <li><a href="#hubungi">Kontak</a></li>
+        </ul>
+      </div>
+
+      <!-- 3. Contact Info (0.8fr) -->
+      <div class="footer-column">
+        <h4 class="footer-nav-title">Kontak</h4>
+        <ul class="footer-contact-list">
+          <li>
+            <span class="contact-label">Nomor Telepon</span>
+            <span>+62 81380692779</span>
+          </li>
+          <li>
+            <span class="contact-label">Alamat Email</span>
+            <span>halo@dahema.id</span>
+          </li>
+          <li>
+            <span class="contact-label">Alamat</span>
+            <span>Ruko Makmur Blok E No. 22<br>BSD City Tangerang Selatan<br>Indonesia</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- 4. Empty Spacer (1fr) -->
+      <div class="footer-spacer"></div>
+
+      <!-- 5. Location Badge - Di Pojok Kanan (0.3fr) -->
+      <div class="footer-location-column">
+        <div class="location-badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>
+          <span><a href="#home">Kembali keatas</a></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Copyright Section (Dark Navy) -->
+  <div class="footer-bottom">
+    <p>© 2026 All Right Reserved</p>
+  </div>
+</footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a
+      href="https://wa.me/6281234567890"
+      class="whatsapp-float"
+      target="_blank"
+      id="whatsappButton"
+    >
+      <svg
+        class="whatsapp-icon"
+        viewBox="0 0 24 24"
+        fill="white"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"
+        />
+      </svg>
+    </a>
+
+    <script>
+      // Hamburger Menu Toggle
+      const hamburger = document.getElementById('hamburger');
+      const navMenu = document.getElementById('navMenu');
+      const navLinks = document.querySelectorAll('.nav-link');
+      const navbar = document.getElementById('navbar');
+
+      hamburger.addEventListener('click', () => {
+        navMenu.classList.toggle('active');
+
+        // Animate hamburger to X
+        const spans = hamburger.querySelectorAll('span');
+        if (navMenu.classList.contains('active')) {
+          spans[0].style.transform = 'rotate(45deg) translateY(8px)';
+          spans[1].style.opacity = '0';
+          spans[2].style.transform = 'rotate(-45deg) translateY(-8px)';
+        } else {
+          spans[0].style.transform = 'none';
+          spans[1].style.opacity = '1';
+          spans[2].style.transform = 'none';
+        }
+      });
+
+      // Close menu when clicking nav link
+      navLinks.forEach((link) => {
+        link.addEventListener('click', () => {
+          navMenu.classList.remove('active');
+          const spans = hamburger.querySelectorAll('span');
+          spans[0].style.transform = 'none';
+          spans[1].style.opacity = '1';
+          spans[2].style.transform = 'none';
+        });
+      });
+
+      // Navbar scroll effect
+      window.addEventListener('scroll', () => {
+        if (window.pageYOffset > 100) {
+          navbar.classList.add('scrolled');
+        } else {
+          navbar.classList.remove('scrolled');
+        }
+      });
+
+      // Active nav link on scroll
+      const sections = document.querySelectorAll('section');
+
+      window.addEventListener('scroll', () => {
+        let current = '';
+
+        sections.forEach((section) => {
+          const sectionTop = section.offsetTop;
+          const sectionHeight = section.clientHeight;
+
+          if (window.pageYOffset >= sectionTop - 200) {
+            current = section.getAttribute('id');
+          }
+        });
+
+        navLinks.forEach((link) => {
+          link.classList.remove('active');
+          if (link.getAttribute('href').slice(1) === current) {
+            link.classList.add('active');
+          }
+        });
+      });
+
+      // Slider dots functionality
+      const dots = document.querySelectorAll('.dot');
+      let currentSlide = 0;
+      const totalSlides = 3;
+
+      // Auto slide every 5 seconds
+      const slideInterval = setInterval(() => {
+        currentSlide = (currentSlide + 1) % totalSlides;
+        updateSlider();
+      }, 5000);
+
+      dots.forEach((dot) => {
+        dot.addEventListener('click', (e) => {
+          currentSlide = parseInt(e.target.getAttribute('data-slide'));
+          updateSlider();
+          // Reset interval
+          clearInterval(slideInterval);
+        });
+      });
+
+      function updateSlider() {
+        dots.forEach((dot, index) => {
+          if (index === currentSlide) {
+            dot.classList.add('active');
+          } else {
+            dot.classList.remove('active');
+          }
+        });
+      }
+
+      // Smooth scroll for anchor links
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener('click', function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute('href'));
+
+          if (target) {
+            const offsetTop = target.offsetTop - 80;
+            window.scrollTo({
+              top: offsetTop,
+              behavior: 'smooth',
+            });
+          }
+        });
+      });
+
+      // WhatsApp button animation on hover
+      const whatsappButton = document.getElementById('whatsappButton');
+
+      whatsappButton.addEventListener('mouseenter', () => {
+        whatsappButton.style.animation = 'none';
+      });
+
+      whatsappButton.addEventListener('mouseleave', () => {
+        whatsappButton.style.animation = 'float 3s ease-in-out infinite';
+      });
+
+      // CTA Button ripple effect
+      const ctaButton = document.getElementById('ctaButton');
+
+      ctaButton.addEventListener('click', function (e) {
+        const ripple = document.createElement('span');
+        const rect = this.getBoundingClientRect();
+        const size = Math.max(rect.width, rect.height);
+        const x = e.clientX - rect.left - size / 2;
+        const y = e.clientY - rect.top - size / 2;
+
+        ripple.style.width = ripple.style.height = size + 'px';
+        ripple.style.left = x + 'px';
+        ripple.style.top = y + 'px';
+        ripple.classList.add('ripple');
+
+        this.appendChild(ripple);
+
+        setTimeout(() => {
+          ripple.remove();
+        }, 600);
+      });
+
+      // Keyboard navigation
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && navMenu.classList.contains('active')) {
+          navMenu.classList.remove('active');
+          const spans = hamburger.querySelectorAll('span');
+          spans[0].style.transform = 'none';
+          spans[1].style.opacity = '1';
+          spans[2].style.transform = 'none';
+        }
+      });
+
+      console.log('🚀 Website Koperasi berhasil dimuat!');
+    </script>
+  </body>
+</html>

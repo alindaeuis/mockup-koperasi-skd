@@ -1,0 +1,947 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>Pendaftaran - Koperasi Karya Nyata Kita Bersama</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        overflow-x: hidden;
+      }
+
+      /* Navigation Styles */
+      .navbar {
+        position: absolute;
+        top: 0;
+        width: 100%;
+        z-index: 1000;
+        padding: 1rem 0;
+        background: transparent;
+        transition: all 0.3s ease;
+      }
+
+      .navbar.scrolled {
+        background: rgba(20, 30, 70, 0.95);
+        backdrop-filter: blur(10px);
+        position: fixed;
+        box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      .nav-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 3rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        animation: fadeInLeft 0.8s ease;
+      }
+
+      @keyframes fadeInLeft {
+        from {
+          opacity: 0;
+          transform: translateX(-30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      .logo img {
+        width: 50px;
+        height: 50px;
+      }
+
+      .logo span {
+        color: white;
+        font-size: 0.95rem;
+        font-weight: 500;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+      }
+
+      .nav-menu {
+        display: flex;
+        list-style: none;
+        gap: 2.5rem;
+        align-items: center;
+        animation: fadeInRight 0.8s ease;
+      }
+
+      @keyframes fadeInRight {
+        from {
+          opacity: 0;
+          transform: translateX(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      .nav-link {
+        color: rgba(255, 255, 255, 0.9);
+        text-decoration: none;
+        font-size: 0.95rem;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        position: relative;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+      }
+
+      .nav-link::after {
+        content: '';
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: #00bfff;
+        transition: width 0.3s ease;
+      }
+
+      .nav-link:hover,
+      .nav-link.active {
+        color: white;
+      }
+
+      .nav-link:hover::after,
+      .nav-link.active::after {
+        width: 100%;
+      }
+
+      .hamburger {
+        display: none;
+        flex-direction: column;
+        cursor: pointer;
+        gap: 5px;
+        z-index: 1001;
+      }
+
+      .hamburger span {
+        width: 25px;
+        height: 3px;
+        background: white;
+        border-radius: 3px;
+        transition: all 0.3s ease;
+      }
+
+      /* Registration Section */
+      .registration-section {
+        padding: 120px 0 80px;
+        background: linear-gradient(135deg, rgba(230, 240, 250, 0.3) 0%, rgba(250, 240, 240, 0.3) 100%);
+        min-height: 100vh;
+      }
+
+      .registration-container {
+        max-width: 600px;
+        margin: 0 auto;
+        padding: 0 2rem;
+      }
+
+      .registration-card {
+        background: white;
+        border-radius: 20px;
+        padding: 3rem 2.5rem;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+      }
+
+      .registration-header {
+        text-align: center;
+        margin-bottom: 3rem;
+      }
+
+      .registration-title {
+        font-size: 1.8rem;
+        color: #1e3c72;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+      }
+
+      .registration-subtitle {
+        font-size: 0.95rem;
+        color: #666;
+      }
+
+      .form-section-title {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 1.1rem;
+        color: #1e3c72;
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+        padding-bottom: 0.8rem;
+        border-bottom: 2px solid #e0e7ff;
+      }
+
+      .form-section-title svg {
+        width: 20px;
+        height: 20px;
+      }
+
+      .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.2rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .form-group-full {
+        grid-column: 1 / -1;
+      }
+
+      .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+
+      .form-label {
+        font-size: 0.85rem;
+        color: #333;
+        font-weight: 600;
+      }
+
+      .form-input {
+        width: 100%;
+        padding: 0.9rem 1.1rem;
+        border: 2px solid #e8edf5;
+        border-radius: 10px;
+        font-size: 0.9rem;
+        font-family: inherit;
+        transition: all 0.3s ease;
+        background: #f8fafb;
+      }
+
+      .form-input:focus {
+        outline: none;
+        border-color: #1e3c72;
+        background: white;
+        box-shadow: 0 0 0 4px rgba(30, 60, 114, 0.1);
+      }
+
+      .form-input::placeholder {
+        color: #aaa;
+      }
+
+      .recaptcha-wrapper {
+        margin: 1.5rem 0;
+        display: flex;
+        justify-content: center;
+      }
+
+      .terms-wrapper {
+        background: #f8f9fa;
+        border: 2px solid #e0e7ff;
+        border-radius: 10px;
+        padding: 1rem;
+        margin: 1.5rem 0;
+      }
+
+      .checkbox-label {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.8rem;
+        font-size: 0.85rem;
+        color: #666;
+        line-height: 1.6;
+        cursor: pointer;
+      }
+
+      .checkbox-label input[type="checkbox"] {
+        margin-top: 0.3rem;
+        width: 18px;
+        height: 18px;
+        cursor: pointer;
+      }
+
+      .submit-button {
+        width: 100%;
+        padding: 1.1rem;
+        background: #1e3c72;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin-top: 1rem;
+      }
+
+      .submit-button:hover {
+        background: #2a5298;
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(30, 60, 114, 0.25);
+      }
+
+      .submit-button:disabled {
+        background: #ccc;
+        cursor: not-allowed;
+        transform: none;
+      }
+
+      /* Footer */
+      .footer {
+        background: linear-gradient(135deg, #0a1f5c 0%, #1e3c72 50%, #2a5298 100%);
+        padding: 0;
+        position: relative;
+        margin-top: -20px;
+      }
+
+      .footer-card {
+        background: white;
+        margin: 0 auto;
+        border-radius: 30px 30px 30px 30px;
+        padding: 3.5rem 3rem 2.5rem;
+        position: relative;
+        box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.15);
+        transform: translateY(-30px);
+      }
+
+      .footer-container {
+        display: grid;
+        max-width: 1400px;
+        grid-template-columns: 2fr 0.8fr 0.8fr 1fr 0.3fr;
+        gap: 2rem;
+        margin-bottom: 2rem;
+        align-items: start;
+        padding: 0 4rem;
+      }
+
+      .footer-left {
+        display: flex;
+        flex-direction: column;
+        gap: 1.2rem;
+        padding-right: 1rem;
+      }
+
+      .footer-logo {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .footer-logo img {
+        width: 50px;
+        height: 50px;
+      }
+
+      .footer-logo-text {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .footer-logo-title {
+        font-size: 0.95rem;
+        font-weight: 700;
+        color: #1e3c72;
+        line-height: 1.2;
+        text-transform: capitalize;
+      }
+
+      .footer-logo-subtitle {
+        font-size: 0.75rem;
+        color: #666;
+        font-weight: 500;
+        text-transform: lowercase;
+      }
+
+      .footer-description {
+        color: #666;
+        font-size: 0.85rem;
+        line-height: 1.7;
+        text-align: left;
+      }
+
+      .social-icons {
+        display: flex;
+        gap: 0.8rem;
+        margin-top: 0.5rem;
+      }
+
+      .social-icon {
+        width: 38px;
+        height: 38px;
+        background: #f5f7fa;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #5a6c84;
+        transition: all 0.3s ease;
+        text-decoration: none;
+      }
+
+      .social-icon:hover {
+        background: #1e3c72;
+        color: white;
+        transform: translateY(-3px);
+      }
+
+      .footer-column {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .footer-nav-title {
+        font-size: 0.95rem;
+        font-weight: 700;
+        margin-bottom: 1.2rem;
+        color: #1e3c72;
+      }
+
+      .footer-nav-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 0.7rem;
+      }
+
+      .footer-nav-list a {
+        color: #666;
+        text-decoration: none;
+        font-size: 0.85rem;
+        transition: all 0.3s ease;
+        display: inline-block;
+      }
+
+      .footer-nav-list a:hover {
+        color: #1e3c72;
+        transform: translateX(5px);
+      }
+
+      .footer-contact-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .footer-contact-list li {
+        display: flex;
+        flex-direction: column;
+        gap: 0.3rem;
+      }
+
+      .contact-label {
+        font-size: 0.7rem;
+        color: #999;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .footer-contact-list span:not(.contact-label) {
+        color: #666;
+        font-size: 0.85rem;
+        line-height: 1.6;
+      }
+
+      .footer-spacer {
+        /* Kolom kosong untuk spacing */
+      }
+
+      .footer-location-column {
+        display: flex;
+        align-items: flex-start;
+        justify-content: flex-end;
+      }
+
+      .location-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: #e8f0f8;
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        color: #1e3c72;
+        font-weight: 600;
+        border: 1px solid #d0e3f5;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        white-space: nowrap;
+      }
+
+      .location-badge:hover {
+        background: #1e3c72;
+        color: white;
+      }
+
+      .location-badge a:hover {
+        background: #1e3c72;
+        color: white;
+      }
+
+      .location-badge svg {
+        width: 12px;
+        height: 12px;
+      }
+
+      .location-badge span a {
+        color: #0A3569;
+        text-decoration: none;
+      }
+
+      .footer-bottom {
+        background: transparent;
+        padding: 0.5rem 0;
+        text-align: center;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .footer-bottom p {
+        color: rgba(255, 255, 255, 0.85);
+        font-size: 0.8rem;
+        margin: 0;
+      }
+
+      /* Responsive Design */
+      @media (max-width: 1024px) {
+        .nav-container {
+          padding: 0 2rem;
+        }
+
+        .footer {
+          margin-top: -20px;
+        }
+
+        .footer-card {
+          transform: translateY(-30px);
+          padding: 3rem 2rem;
+        }
+
+        .footer-container {
+          grid-template-columns: 1fr 1fr;
+          gap: 2.5rem;
+          padding: 0 2rem;
+        }
+
+        .footer-left {
+          grid-column: 1 / -1;
+          padding-bottom: 1.5rem;
+          border-bottom: 1px solid #e8edf5;
+          padding-right: 0;
+        }
+
+        .footer-spacer {
+          display: none;
+        }
+
+        .footer-location-column {
+          grid-column: 1 / -1;
+          justify-content: flex-start;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .hamburger {
+          display: flex;
+        }
+
+        .nav-menu {
+          position: fixed;
+          left: -100%;
+          top: 0;
+          flex-direction: column;
+          background: rgba(20, 30, 70, 0.98);
+          backdrop-filter: blur(10px);
+          width: 100%;
+          height: 100vh;
+          padding: 100px 2rem 2rem;
+          transition: left 0.3s ease;
+          gap: 0;
+          justify-content: flex-start;
+          animation: none;
+        }
+
+        .nav-menu.active {
+          left: 0;
+        }
+
+        .nav-link {
+          padding: 1.2rem 0;
+          width: 100%;
+          text-align: left;
+          font-size: 1.1rem;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-container {
+          padding: 0 1.5rem;
+        }
+
+        .logo span {
+          font-size: 0.85rem;
+        }
+
+        .registration-section {
+          padding: 100px 0 60px;
+        }
+
+        .registration-card {
+          padding: 2rem 1.5rem;
+        }
+
+        .form-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .footer {
+          padding: 0;
+          margin-top: -30px;
+        }
+
+        .footer-card {
+          border-radius: 20px 20px 0 0;
+          padding: 2.5rem 1.5rem 2rem;
+          transform: translateY(-10px);
+        }
+
+        .footer-container {
+          grid-template-columns: 1fr;
+          gap: 2rem;
+          padding: 0 0;
+        }
+
+        .footer-left {
+          padding-bottom: 1.5rem;
+          border-bottom: 1px solid #e8edf5;
+        }
+
+        .footer-column {
+          padding: 1rem 0;
+          border-bottom: 1px solid #e8edf5;
+        }
+
+        .footer-column:last-of-type {
+          border-bottom: none;
+        }
+
+        .footer-location-column {
+          padding: 1rem 0 0 0;
+        }
+
+        .footer-bottom {
+          padding: 1.5rem 0;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .nav-container {
+          padding: 0 1rem;
+        }
+
+        .registration-title {
+          font-size: 1.5rem;
+        }
+
+        .registration-card {
+          padding: 1.5rem 1rem;
+        }
+
+        .footer-logo img {
+          width: 40px;
+          height: 40px;
+        }
+
+        .footer-logo-title {
+          font-size: 0.85rem;
+        }
+
+        .footer-description {
+          font-size: 0.8rem;
+        }
+
+        .social-icon {
+          width: 35px;
+          height: 35px;
+        }
+
+        .footer-nav-title {
+          font-size: 0.9rem;
+        }
+
+        .location-badge {
+          font-size: 0.7rem;
+          padding: 0.4rem 0.8rem;
+        }
+      }
+
+      /* Smooth Scroll */
+      html {
+        scroll-behavior: smooth;
+      }
+
+      /* Loading animation */
+      body {
+        animation: fadeIn 0.5s ease;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar scrolled" id="navbar">
+      <div class="nav-container">
+        <div class="logo">
+          <img src="asset/img/logo.png" alt="Logo Koperasi" />
+          <span>koperasi karya nyata kita bersama</span>
+        </div>
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="index.html#home" class="nav-link">Home</a></li>
+          <li><a href="index.html#tentang" class="nav-link">Tentang Kami</a></li>
+          <li><a href="index.html#layanan" class="nav-link">Layanan</a></li>
+          <li><a href="index.html#pengurus" class="nav-link">Pengurus</a></li>
+          <li><a href="index.html#informasi" class="nav-link">Informasi</a></li>
+          <li><a href="index.html#klien" class="nav-link">Klien</a></li>
+          <li><a href="index.html#hubungi" class="nav-link">Hubungi Kami</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Registration Section -->
+    <section class="registration-section">
+      <div class="registration-container">
+        <div class="registration-card">
+          <div class="registration-header">
+            <h1 class="registration-title">Pendaftaran Anggota</h1>
+            <p class="registration-subtitle">Beranda | Pendaftaran</p>
+          </div>
+
+          <form id="registrationForm">
+            <!-- Informasi Pribadi -->
+            <h3 class="form-section-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+              Informasi Pribadi
+            </h3>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">Nama Wakil Koperasi/Wakil</label>
+                <input type="text" class="form-input" placeholder="contoh: Rizky Pratama" required />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Nama Lengkap</label>
+                <input type="text" class="form-input" placeholder="Masukkan Nama Lengkap" required />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Alamat Email</label>
+                <input type="email" class="form-input" placeholder="info@example.com" required />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Nomor HP/WhatsApp</label>
+                <input type="tel" class="form-input" placeholder="08XXXXXXXXX" required />
+              </div>
+            </div>
+
+            <!-- Verifikasi Keamanan -->
+            <h3 class="form-section-title" style="margin-top: 2rem;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+              Verifikasi Keamanan
+            </h3>
+
+            <!-- reCAPTCHA Placeholder -->
+            <div class="recaptcha-wrapper">
+              <div style="background: #f9f9f9; border: 1px solid #d3d3d3; padding: 1rem; border-radius: 8px; text-align: center;">
+                <p style="color: #666; font-size: 0.9rem;">reCAPTCHA akan muncul di sini</p>
+              </div>
+            </div>
+
+            <!-- Terms & Conditions -->
+            <div class="terms-wrapper">
+              <label class="checkbox-label">
+                <input type="checkbox" required />
+                <span>
+                  Saya telah membaca dan menyetujui <strong>Syarat dan Ketentuan</strong> yang berlaku. Pendaftaran ini dilakukan dengan kesadaran penuh dan informasi yang diberikan adalah benar. Saya memahami bahwa setiap tindakan dan kebijakan koperasi akan mengikuti aturan yang telah ditetapkan.
+                </span>
+              </label>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="submit-button">Kirim Pesan</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-card">
+        <div class="footer-container">
+          <div class="footer-left">
+            <div class="footer-logo">
+              <img src="asset/img/logo.png" alt="Logo Koperasi" />
+              <div class="footer-logo-text">
+                <span class="footer-logo-title">Koperasi karya nyata kita</span>
+                <span class="footer-logo-subtitle">bersama</span>
+              </div>
+            </div>
+            <p class="footer-description">
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.
+            </p>
+            <div class="social-icons">
+              <a href="#" class="social-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+                  <path d="M8 12h8M12 8v8"></path>
+                </svg>
+              </a>
+              <a href="#" class="social-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                  <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37zm1.5-4.87h.01"></path>
+                </svg>
+              </a>
+              <a href="#" class="social-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"></path>
+                  <circle cx="4" cy="4" r="2"></circle>
+                </svg>
+              </a>
+              <a href="#" class="social-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="footer-column">
+            <h4 class="footer-nav-title">Navigasi</h4>
+            <ul class="footer-nav-list">
+              <li><a href="index.html#home">Beranda</a></li>
+              <li><a href="index.html#tentang">Tentang Kami</a></li>
+              <li><a href="index.html#layanan">Layanan</a></li>
+              <li><a href="index.html#pengurus">Pengurus</a></li>
+              <li><a href="index.html#informasi">Informasi</a></li>
+              <li><a href="index.html#kilas">Kilas</a></li>
+              <li><a href="index.html#hubungi">Kontak</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-column">
+            <h4 class="footer-nav-title">Kontak</h4>
+            <ul class="footer-contact-list">
+              <li>
+                <span class="contact-label">Nomor Telepon</span>
+                <span>+62 81380692779</span>
+              </li>
+              <li>
+                <span class="contact-label">Alamat Email</span>
+                <span>halo@dahema.id</span>
+              </li>
+              <li>
+                <span class="contact-label">Alamat</span>
+                <span>Ruko Makmur Blok E No. 22<br>BSD City Tangerang Selatan<br>Indonesia</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="footer-spacer"></div>
+
+          <div class="footer-location-column">
+            <div class="location-badge">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <span><a href="index.html#home">Kembali keatas</a></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 All Right Reserved</p>
+      </div>
+    </footer>
+
+    <script>
+      // Hamburger Menu Toggle
+      const hamburger = document.getElementById('hamburger');
+      const navMenu = document.getElementById('navMenu');
+      const navLinks = document.querySelectorAll('.nav-link');
+
+      hamburger.addEventListener('click', () => {
+        navMenu.classList.toggle('active');
+
+        // Animate hamburger to X
+        const spans = hamburger.querySelectorAll('span');
+        if (navMenu.classList.contains('active')) {
+          spans[0].style.transform = 'rotate(45deg) translateY(8px)';
+          spans[1].style.opacity = '0';
+          spans[2].style.transform = 'rotate(-45deg) translateY(-8px)';
+        } else {
+          spans[0].style.transform = 'none';
+          spans[1].style.opacity = '1';
+          spans[2].style.transform = 'none';
+        }
+      });
+
+      // Close menu when clicking nav link
+      navLinks.forEach((link) => {
+        link.addEventListener('click', () => {
+          navMenu.classList.remove('active');
+          const spans = hamburger.querySelectorAll('span');
+          spans[0].style.transform = 'none';
+          spans[1].style.opacity = '1';
+          spans[2].style.transform = 'none';
+        });
+      });
+
+      // Form submission
+      const registrationForm = document.getElementById('registrationForm');
+      
+      registrationForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        alert('Terima kasih! Pendaftaran Anda telah diterima. Kami akan segera menghubungi Anda.');
+        registrationForm.reset();
+      });
+
+      console.log('🚀 Halaman Pendaftaran berhasil dimuat!');
+    </script>
+  </body>
+</html>
